@@ -247,6 +247,18 @@
           "gitCommit": "c8b1d8d7efdc2215ec29116b37dbc301cbebb8bb",
           "bitcoinBlock": 976203,
           "bitcoinBlockTime": null
+        },
+        {
+          "version": 3,
+          "path": "content/posts/webmcp-agent-shortcuts-and-unintentional-dark-patterns.md",
+          "fileHash": "1488cab2341a3d4668387b03a42d85554c28d904b379777d53e9343ba335a3af",
+          "proofFile": "static/proofs/webmcp-agent-shortcuts-and-unintentional-dark-patterns/v3.ots",
+          "otsUrl": "/proofs/webmcp-agent-shortcuts-and-unintentional-dark-patterns/v3.ots",
+          "stampedAt": "2026-12-01T10:04:08.677Z",
+          "status": "pending",
+          "gitCommit": "095d8bbbf7d252b193b1ddf0ccd3644d25307525",
+          "bitcoinBlock": null,
+          "bitcoinBlockTime": null
         }
       ]
     },
