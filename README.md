@@ -15,12 +15,11 @@ Use Node.js 24 (`nvm use` if you use nvm), then run:
 ```sh
 npm ci
 npm test
-npm run build
-npm run preview
+npm run dev
 ```
 
 Open <http://localhost:8000>. Edit Markdown in `content/posts/` or
-`content/pages/` and rebuild to see changes. `build/` is disposable output.
+`content/pages/` and the browser reloads after each successful rebuild. `build/` is disposable output.
 The included article and About page are starter content to replace.
 
 Before publishing, set `origin` in `site.config.json` to your production origin
@@ -163,14 +162,12 @@ its title is ready to announce, set `unlisted: true`. An entirely draft series a
 To check your changes locally:
 
 ```sh
-npm run build
-npm run preview
+npm run dev
 ```
 
 Open a published member, such as
 <http://localhost:8000/posts/designing-for-change-1/>, to inspect the series list.
-Use your configured port and base path if different. If the preview server is
-already running, only rebuild and refresh; it does not rebuild automatically.
+Use your configured port and base path if different. Leave the development server running while you edit.
 
 To release a part, change `draft: true` to `draft: false` (and ensure `unlisted: false` or omitted), set `date` to the intended
 publication date, and rebuild. The contents lists and previous/next links update
@@ -231,7 +228,7 @@ image processing, and article-specific integrations are outside the initial scop
 
 The initial scope is a single-author blog: an article index, article pages,
 standalone pages such as About, tag listings, an RSS feed, a sitemap, and a 404 page. Comments,
-accounts, a CMS, server-side rendering, search, pagination, and live reload
+accounts, a CMS, server-side rendering, search, and pagination
 are outside the initial scope. Readers need no JavaScript to read or navigate it.
 
 ## Functional requirements
@@ -606,6 +603,11 @@ npm test
 npm run build
 npm run preview
 ```
+
+For local writing, `npm run dev` builds once and watches `content/`, `templates/`,
+and `static/`, including stylesheets. Open the URL printed in the terminal.
+Build errors appear there, and saving a correction retries the build. The
+development server adds the reload script to HTML responses only.
 
 Preview serves the existing `build/` on localhost, honoring `basePath`, directory
 index files, MIME types, and the generated 404 page with a 404 status. It rejects

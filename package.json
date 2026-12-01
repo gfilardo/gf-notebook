@@ -8,6 +8,7 @@
   "scripts": {
     "prepare": "node scripts/timestamp.mjs hook:install",
     "build": "node src/build.mjs",
+    "dev": "node src/dev.mjs",
     "preview": "node src/preview.mjs",
     "test": "node --test",
     "timestamp": "node scripts/timestamp.mjs",

@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { readFile, realpath, stat } from 'node:fs/promises';
 import { validateConfig } from './urls.mjs';
 const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.xml': 'application/xml; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.pdf': 'application/pdf', '.ots': 'application/octet-stream', '.json': 'application/json; charset=utf-8' };
-export function preview(root, basePath = '') {
+export function preview(root, basePath = '', liveReload) {
   const directory = path.join(root, 'build');
   return http.createServer(async (req, res) => {
     try {
@@ -12,6 +12,7 @@ export function preview(root, basePath = '') {
       const raw = decodeURIComponent(req.url.split('?')[0]);
       if (raw.includes('\\') || raw.includes('\0') || raw.split('/').includes('..')) { res.writeHead(400); res.end('Invalid path'); return; }
       if (basePath && raw === basePath) { res.writeHead(302, { Location: `${basePath}/` }); res.end(); return; }
+      if (liveReload?.serve(raw, req, res)) return;
       let status = 200;
       let target;
       if (!raw.startsWith(`${basePath}/`)) status = 404;
@@ -27,7 +28,12 @@ export function preview(root, basePath = '') {
         } catch (e) { if (!['ENOENT', 'ENOTDIR'].includes(e.code)) throw e; status = 404; }
       }
       if (status === 404) target = path.join(directory, '404.html');
-      const contents = await readFile(target);
+      const revision = liveReload?.revision;
+      let contents = await readFile(target);
+      if (liveReload && path.extname(target) === '.html') {
+        contents = liveReload.inject(contents.toString(), revision);
+      }
+      if (liveReload) res.setHeader('Cache-Control', 'no-store');
       res.writeHead(status, { 'Content-Type': types[path.extname(target)] ?? 'application/octet-stream', 'X-Content-Type-Options': 'nosniff' });
       res.end(req.method === 'HEAD' ? undefined : contents);
     } catch { res.writeHead(500); res.end('Build the site before previewing.'); }
