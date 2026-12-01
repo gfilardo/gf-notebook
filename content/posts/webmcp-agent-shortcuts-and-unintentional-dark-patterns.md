@@ -53,7 +53,7 @@ I call this **friction asymmetry**: the human interface is engineered with delib
 
 Not all friction is valuable, of course. Forcing a user to scroll through pages of boilerplate legal terms creates annoyance rather than understanding. But requiring a customer to acknowledge a roughly 3.4× surge (from €25 to €85) serves an essential purpose: it transforms passive viewing into informed consent. When developers build an agent capability, they naturally compress a multi-step human workflow into a single, compact function call. In that compression, the boundary between tedious friction and protective decision-making is easily lost.
 
-In a naive tool registration, "display fare, require acceptance, commit booking" gets compressed into a single `bookRide({ quoteId })` call. The tool asks only *which* offer to book, omitting the prerequisite of *who* agreed to pay for it. Even if the agent runtime inspects the page or reads the surge price from the DOM, the tool contract itself contains no mechanism to enforce or verify that the user consented. The agent operates in good faith against the schema it was given, but the protective decision has vanished into the shortcut.
+In a naive tool registration, "display fare, require acceptance, commit booking" gets compressed into a single `book_ride({ offerId })` call. The tool asks only *which* offer to book, omitting the prerequisite of *who* agreed to pay for it. Even if the agent runtime inspects the page or reads the surge price from the DOM, the tool contract itself contains no mechanism to enforce or verify that the user consented. The agent operates in good faith against the schema it was given, but the protective decision has vanished into the shortcut.
 
 ## The illusion of shared context
 
@@ -90,7 +90,7 @@ flowchart TD
     V -->|No| R[Reject: Approval required<br/>Transaction blocked]
 
     HUMAN[Human reviews quoted fare] --> CLICK[Click 'Accept this fare']
-    CLICK --> REC[Server records approval for quoteId]
+    CLICK --> REC[Server records approval for offerId]
     REC -.->|Stored approval| V
 ```
 
@@ -114,7 +114,7 @@ A natural reaction is to look for a protocol-level fix: why not mark the booking
 
 WebMCP specifically defines the [`consequentialHint`](https://webmachinelearning.github.io/webmcp/#dictdef-toolannotations) annotation (paralleling host-level confirmation policies in MCP when tools perform mutating or destructive operations) to signal that an in-browser capability carries significant real-world consequences. When an agent host encounters this hint, it can pause execution and prompt the user for confirmation. But treating a generic host confirmation dialog as a substitute for application-level acceptance breaks down quickly:
 
-- **Execution permission is not informed consent:** A host prompt asks for permission to invoke a tool. It may show the fare and cancellation terms if that context is available, but allowing `bookRide({ quoteId })` to run does not by itself establish that the application has recorded acceptance of those terms. A generic confirmation without the material conditions cannot substitute for informed consent.
+- **Execution permission is not informed consent:** A host prompt asks for permission to invoke a tool. It may show the fare and cancellation terms if that context is available, but allowing `book_ride({ offerId })` to run does not by itself establish that the application has recorded acceptance of those terms. A generic confirmation without the material conditions cannot substitute for informed consent.
 - **Hints are advisory, not enforcement boundaries:** Annotations are explicitly hints for host policy, not a security contract. An autonomous agent or automated profile may skip the prompt entirely, and different hosts will handle prompts inconsistently. A website cannot outsource its authorization logic to an external client.
 - **Consent must bind to a specific offer:** A host prompt lives outside the application's transaction state. If dynamic pricing shifts or the quote expires while the dialog is open, a generic "yes" does not protect the user from committing to altered terms. The backend still needs to verify an unexpired approval record for that exact quote version.
 - **The risk of consent theater:** If every transactional tool relies on host confirmation, users face a continuous stream of low-context popups. Users quickly develop prompt fatigue and approve them blindly, destroying the deliberate safety friction built into the visual UI.
@@ -146,15 +146,15 @@ Finally, there is the risk of **accumulating brittle architectural debt**. Rushi
 
 ## See the difference in a working example
 
-In the [accompanying working example](https://github.com/gfilardo/gf-notebook-examples), you can see this dynamic in action. The application provides two side-by-side lanes: what the person sees on screen and what the agent executes via WebMCP. When wired to a naive booking service, the human button remains disabled pending fare acceptance, while the agent route commits the surge fare immediately. Switching to the aligned architecture rejects the agent's shortcut until a valid approval record exists for that specific quote.
+In the [accompanying working example](https://github.com/gfilardo/gf-notebook-examples), you can see this dynamic in action. The application provides two synchronized lanes: what the person sees on screen and what the agent executes via WebMCP. When wired to a naive booking service, the human button remains disabled pending fare acceptance, while the agent route commits the surge fare immediately. Switching to the aligned architecture rejects the agent's shortcut until a valid approval record exists for that specific quote.
 
 The repository’s README links to the ride-booking example and its setup instructions. It uses fictional transactions and scripted tool calls, with no real charges or AI model, to illustrate the missing approval check clearly.
 
-## Looking ahead: the trust boundary
+## Looking ahead: designing the approval boundary
 
-Aligning the API check resolves the immediate bypass, but it exposes an even deeper architectural puzzle. Verifying that an approval record exists on the server tells us *that* an approval was registered, but it does not tell us *who* had the legitimate authority to submit it. Did the user personally review the terms on screen? Did an autonomous assistant make the decision within a pre-agreed budget? Or did an untrusted script manufacture the assertion?
+Stating that the backend must verify approval is the easy part. Making that guarantee hold under real browser conditions—where fares change mid-flight, quotes expire, users and assistants share live page state, and dropped HTTP responses trigger automatic retries—requires a disciplined transaction model rather than a single extra boolean check.
 
-In the next article, we examine that fundamental boundary: **who can confirm on the user’s behalf?**
+In the next article (Part 3 of the series) -, we build that architecture step by step: **the two-phase approval pattern**—versioned offers, single-use approval records, explicit and session-lookup WebMCP tool contracts, and idempotent commits that answer our first core question: *was this specific offer approved?* Once that boundary is in place, Part 4 turns to the deeper trust question it opens up: **who can confirm on the user’s behalf?**
 
 ## References and further reading
 
