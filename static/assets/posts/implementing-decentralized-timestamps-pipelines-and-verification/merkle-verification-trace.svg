@@ -1,0 +1,252 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 876" width="820" height="876" role="img" aria-labelledby="ots-trace-title ots-trace-desc">
+  <title id="ots-trace-title">Tracing an OpenTimestamps proof from a document hash to a Bitcoin block header</title>
+  <desc id="ots-trace-desc">Diagram showing four data sources across five stages: the calendar Merkle tree, the serialized Bitcoin transaction embedding the calendar root in an OP_RETURN output, the block Merkle tree, the 80-byte Bitcoin block header, and the linked header chain.</desc>
+  <style>
+    svg {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --ink: #171210;
+      --muted: #685952;
+      --arrow: #685952;
+
+      /* Recomputed by verifier (site accent crimson) */
+      --recomp-fill: #f7e8eb;
+      --recomp-stroke: #98122d;
+      --recomp-text: #7a0d23;
+
+      /* Stored in .ots proof (editorial slate) */
+      --ots-fill: #eaeff5;
+      --ots-stroke: #2f4b6e;
+      --ots-text: #223854;
+
+      /* From the blockchain (deep pine) */
+      --chain-fill: #e6f0ec;
+      --chain-stroke: #2a5c4a;
+      --chain-text: #1d4436;
+
+      /* Not needed for proof (dashed stone) */
+      --skip-fill: #f3eee7;
+      --skip-stroke: #a5988f;
+      --skip-text: #7c6f67;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      svg {
+        --ink: #f7eef1;
+        --muted: #a38f99;
+        --arrow: #a38f99;
+
+        --recomp-fill: #2e131b;
+        --recomp-stroke: #f43f5e;
+        --recomp-text: #fda4af;
+
+        --ots-fill: #152130;
+        --ots-stroke: #7aa7db;
+        --ots-text: #bfd9f7;
+
+        --chain-fill: #122620;
+        --chain-stroke: #5ec4a0;
+        --chain-text: #a7e8d0;
+
+        --skip-fill: #1a1317;
+        --skip-stroke: #63535c;
+        --skip-text: #937e89;
+      }
+    }
+
+    .stage-title { font-size: 15.5px; font-weight: 650; fill: var(--ink); letter-spacing: -0.02em; }
+    .sub-label { font-size: 13.5px; font-weight: 500; fill: var(--muted); }
+    .note-text { font-size: 13px; fill: var(--muted); }
+    .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; font-size: 12.5px; }
+
+    .box-recomp { fill: var(--recomp-fill); stroke: var(--recomp-stroke); stroke-width: 1.75; }
+    .box-ots    { fill: var(--ots-fill);    stroke: var(--ots-stroke);    stroke-width: 1.5; }
+    .box-chain  { fill: var(--chain-fill);  stroke: var(--chain-stroke);  stroke-width: 1.5; }
+    .box-skip   { fill: var(--skip-fill);   stroke: var(--skip-stroke);   stroke-width: 1.25; stroke-dasharray: 5 4; }
+
+    .txt-recomp { font-size: 14px;   font-weight: 600; fill: var(--recomp-text); text-anchor: middle; dominant-baseline: central; }
+    .txt-ots    { font-size: 14px;   font-weight: 550; fill: var(--ots-text);    text-anchor: middle; dominant-baseline: central; }
+    .txt-chain  { font-size: 14px;   font-weight: 600; fill: var(--chain-text);  text-anchor: middle; dominant-baseline: central; }
+    .txt-skip   { font-size: 13.5px; font-weight: 500; fill: var(--skip-text);   text-anchor: middle; dominant-baseline: central; }
+
+    .seg-txt-ots        { font-size: 13.5px; font-weight: 550; fill: var(--ots-text);    text-anchor: middle; dominant-baseline: central; }
+    .seg-txt-recomp     { font-size: 14px;   font-weight: 650; fill: var(--recomp-text); text-anchor: middle; dominant-baseline: central; }
+    .seg-txt-chain      { font-size: 13.5px; font-weight: 550; fill: var(--chain-text);  text-anchor: middle; dominant-baseline: central; }
+    .seg-txt-chain-bold { font-size: 14px;   font-weight: 700; fill: var(--chain-text);  text-anchor: middle; dominant-baseline: central; }
+
+    .edge-recomp { stroke: var(--recomp-stroke); stroke-width: 1.8; fill: none; }
+    .edge-ots    { stroke: var(--ots-stroke);    stroke-width: 1.6; fill: none; }
+    .edge-skip   { stroke: var(--skip-stroke);   stroke-width: 1.3; stroke-dasharray: 4 4; fill: none; }
+    .edge-flow   { stroke: var(--arrow);         stroke-width: 1.6; fill: none; }
+
+    .legend-text { font-size: 13px; fill: var(--muted); dominant-baseline: central; }
+  </style>
+
+  <defs>
+    <marker id="arrow-head" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="var(--arrow)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+  </defs>
+
+  <!-- ==================== STAGE 1: CALENDAR MERKLE TREE ==================== -->
+  <text x="74" y="34" class="stage-title">Calendar's Merkle tree <tspan class="sub-label">(single SHA-256 per level)</tspan></text>
+
+  <!-- Tree edges (centered around x = 410) -->
+  <line x1="149" y1="96" x2="229" y2="138" class="edge-recomp" />
+  <line x1="319" y1="96" x2="269" y2="138" class="edge-ots" />
+  <line x1="511" y1="96" x2="546" y2="138" class="edge-skip" />
+  <line x1="671" y1="96" x2="596" y2="138" class="edge-skip" />
+
+  <line x1="249" y1="184" x2="375" y2="224" class="edge-recomp" />
+  <line x1="571" y1="184" x2="445" y2="224" class="edge-ots" />
+
+  <!-- Level 0 leaves (total span 74..746, width 672) -->
+  <rect x="74" y="50" width="150" height="46" rx="7" class="box-recomp" />
+  <text x="149" y="73" class="txt-recomp">Document hash</text>
+
+  <rect x="244" y="50" width="150" height="46" rx="7" class="box-ots" />
+  <text x="319" y="73" class="txt-ots">Sibling hash B</text>
+
+  <rect x="441" y="50" width="140" height="46" rx="7" class="box-skip" />
+  <text x="511" y="73" class="txt-skip">Hash C</text>
+
+  <rect x="601" y="50" width="145" height="46" rx="7" class="box-skip" />
+  <text x="673.5" y="73" class="txt-skip">Hash D</text>
+
+  <!-- Level 1 internal nodes -->
+  <rect x="154" y="138" width="190" height="46" rx="7" class="box-recomp" />
+  <text x="249" y="161" class="txt-recomp">Hash AB</text>
+
+  <rect x="476" y="138" width="190" height="46" rx="7" class="box-ots" />
+  <text x="571" y="161" class="txt-ots">Sibling hash CD</text>
+
+  <!-- Calendar root (centered at 410) -->
+  <rect x="295" y="224" width="230" height="46" rx="7" class="box-recomp" />
+  <text x="410" y="247" class="txt-recomp">Calendar root (32 B)</text>
+
+  <!-- Connector: Calendar root (430,270) -> TX Calendar root center (472,320) -->
+  <line x1="432" y1="270" x2="472" y2="320" class="edge-flow" marker-end="url(#arrow-head)" />
+
+  <!-- ==================== STAGE 2: BITCOIN TRANSACTION ==================== -->
+  <text x="74" y="308" class="sub-label">Bitcoin transaction (raw serialized bytes)</text>
+
+  <g transform="translate(74, 322)">
+    <rect x="0" y="0" width="96" height="46" class="box-ots" />
+    <text x="48" y="23" class="seg-txt-ots">version</text>
+
+    <rect x="96" y="0" width="104" height="46" class="box-ots" />
+    <text x="148" y="23" class="seg-txt-ots">inputs</text>
+
+    <rect x="200" y="0" width="116" height="46" class="box-ots" />
+    <text x="258" y="23" class="seg-txt-ots">OP_RETURN</text>
+
+    <rect x="316" y="0" width="164" height="46" class="box-recomp" />
+    <text x="398" y="23" class="seg-txt-recomp">Calendar root</text>
+
+    <rect x="480" y="0" width="96" height="46" class="box-ots" />
+    <text x="528" y="23" class="seg-txt-ots">change</text>
+
+    <rect x="576" y="0" width="96" height="46" class="box-ots" />
+    <text x="624" y="23" class="seg-txt-ots">locktime</text>
+  </g>
+
+  <!-- Connector: TX (410,368) -> Commitment txid (330,438) -->
+  <line x1="410" y1="368" x2="334" y2="438" class="edge-flow" marker-end="url(#arrow-head)" />
+  <text x="424" y="403" class="note-text">double SHA-256 = <tspan class="mono">txid</tspan></text>
+
+  <!-- ==================== STAGE 3: BLOCK MERKLE TREE ==================== -->
+  <text x="74" y="424" class="stage-title">Block's Merkle tree</text>
+  <text x="424" y="424" class="sub-label">(double SHA-256 per level)</text>
+
+  <!-- Tree edges -->
+  <line x1="149" y1="486" x2="229" y2="528" class="edge-ots" />
+  <line x1="319" y1="486" x2="269" y2="528" class="edge-recomp" />
+  <line x1="511" y1="486" x2="546" y2="528" class="edge-skip" />
+  <line x1="673.5" y1="486" x2="596" y2="528" class="edge-skip" />
+
+  <line x1="249" y1="574" x2="375" y2="614" class="edge-recomp" />
+  <line x1="571" y1="574" x2="445" y2="614" class="edge-ots" />
+
+  <!-- Level 0 txids -->
+  <rect x="74" y="440" width="150" height="46" rx="7" class="box-ots" />
+  <text x="149" y="463" class="txt-ots">tx 1</text>
+
+  <rect x="244" y="440" width="150" height="46" rx="7" class="box-recomp" />
+  <text x="319" y="463" class="txt-recomp">Commitment txid</text>
+
+  <rect x="441" y="440" width="140" height="46" rx="7" class="box-skip" />
+  <text x="511" y="463" class="txt-skip">tx 3</text>
+
+  <rect x="601" y="440" width="145" height="46" rx="7" class="box-skip" />
+  <text x="673.5" y="463" class="txt-skip">tx 4</text>
+
+  <!-- Level 1 internal nodes -->
+  <rect x="154" y="528" width="190" height="46" rx="7" class="box-recomp" />
+  <text x="249" y="551" class="txt-recomp">Hash 12</text>
+
+  <rect x="476" y="528" width="190" height="46" rx="7" class="box-ots" />
+  <text x="571" y="551" class="txt-ots">Sibling hash 34</text>
+
+  <!-- Block Merkle root -->
+  <rect x="295" y="614" width="230" height="46" rx="7" class="box-recomp" />
+  <text x="410" y="637" class="txt-recomp">Block Merkle root (32 B)</text>
+
+  <!-- Connector: Block Merkle root (410,660) -> Header Merkle root center (396,696) -->
+  <line x1="410" y1="660" x2="396" y2="696" class="edge-flow" marker-end="url(#arrow-head)" />
+  <text x="424" y="683" class="note-text">must match byte-for-byte</text>
+
+  <!-- ==================== STAGE 4: 80-BYTE BLOCK HEADER ==================== -->
+  <text x="74" y="686" class="sub-label">Block header (80 bytes)</text>
+
+  <g transform="translate(74, 698)">
+    <rect x="0" y="0" width="96" height="46" class="box-chain" />
+    <text x="48" y="23" class="seg-txt-chain">version</text>
+
+    <rect x="96" y="0" width="140" height="46" class="box-chain" />
+    <text x="166" y="23" class="seg-txt-chain">prev. hash</text>
+
+    <rect x="236" y="0" width="172" height="46" class="box-chain" />
+    <text x="322" y="23" class="seg-txt-chain-bold">Merkle root</text>
+
+    <rect x="408" y="0" width="88" height="46" class="box-chain" />
+    <text x="452" y="23" class="seg-txt-chain">time</text>
+
+    <rect x="496" y="0" width="88" height="46" class="box-chain" />
+    <text x="540" y="23" class="seg-txt-chain">bits</text>
+
+    <rect x="584" y="0" width="88" height="46" class="box-chain" />
+    <text x="628" y="23" class="seg-txt-chain">nonce</text>
+  </g>
+
+  <!-- Connector: Block header (410,744) -> Header n (410,778) -->
+  <line x1="410" y1="744" x2="410" y2="778" class="edge-flow" marker-end="url(#arrow-head)" />
+
+  <!-- ==================== STAGE 5: HEADER CHAIN ==================== -->
+  <text x="74" y="768" class="sub-label">Header chain (~78 MB since genesis)</text>
+
+  <rect x="145" y="780" width="150" height="42" rx="7" class="box-chain" />
+  <text x="220" y="801" class="txt-chain">Header n&#x2212;1</text>
+
+  <rect x="335" y="780" width="150" height="42" rx="7" class="box-chain" />
+  <text x="410" y="801" class="txt-chain">Header n</text>
+
+  <rect x="525" y="780" width="150" height="42" rx="7" class="box-chain" />
+  <text x="600" y="801" class="txt-chain">Header n+1</text>
+
+  <line x1="335" y1="801" x2="299" y2="801" class="edge-flow" marker-end="url(#arrow-head)" />
+  <line x1="525" y1="801" x2="489" y2="801" class="edge-flow" marker-end="url(#arrow-head)" />
+
+  <!-- ==================== LEGEND ==================== -->
+  <g transform="translate(74, 848)">
+    <rect x="0" y="-8" width="16" height="16" rx="3" class="box-recomp" />
+    <text x="24" y="0" class="legend-text">Recomputed by verifier</text>
+
+    <rect x="200" y="-8" width="16" height="16" rx="3" class="box-ots" />
+    <text x="224" y="0" class="legend-text">Stored in .ots proof</text>
+
+    <rect x="380" y="-8" width="16" height="16" rx="3" class="box-chain" />
+    <text x="404" y="0" class="legend-text">From the blockchain</text>
+
+    <rect x="562" y="-8" width="16" height="16" rx="3" class="box-skip" />
+    <text x="586" y="0" class="legend-text">Not needed</text>
+  </g>
+</svg>
