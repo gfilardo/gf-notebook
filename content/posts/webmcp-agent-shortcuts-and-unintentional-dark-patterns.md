@@ -154,7 +154,7 @@ The repository’s README links to the ride-booking example and its setup instru
 
 Stating that the backend must verify approval is the easy part. Making that guarantee hold under real browser conditions—where fares change mid-flight, quotes expire, users and assistants share live page state, and dropped HTTP responses trigger automatic retries—requires a disciplined transaction model rather than a single extra boolean check.
 
-In the next article (Part 3 of the series) -, we build that architecture step by step: **the two-phase approval pattern**—versioned offers, single-use approval records, explicit and session-lookup WebMCP tool contracts, and idempotent commits that answer our first core question: *was this specific offer approved?* Once that boundary is in place, Part 4 turns to the deeper trust question it opens up: **who can confirm on the user’s behalf?**
+In the next article (Part 3 of the series), we build that architecture step by step: **the two-phase approval pattern**—versioned offers, single-use approval records, explicit and session-lookup WebMCP tool contracts, and idempotent commits that answer our first core question: *was this specific offer approved?* Once that boundary is in place, Part 4 turns to the deeper trust question it opens up: **who can confirm on the user’s behalf?**
 
 ## References and further reading
 

@@ -73,6 +73,18 @@
           "gitCommit": "91c97baa619fa4987b879a2e14d0965a67b9d9e6",
           "bitcoinBlock": 976596,
           "bitcoinBlockTime": null
+        },
+        {
+          "version": 4,
+          "path": "content/posts/decentr-timestamps-implement-pipelines-and-verify.md",
+          "fileHash": "cc72e0af9b8d0bfe18851471e62748d351386e575638732836bbc5387bba032b",
+          "proofFile": "static/proofs/decentralized-timestamps-pt2/v4.ots",
+          "otsUrl": "/proofs/decentralized-timestamps-pt2/v4.ots",
+          "stampedAt": "2026-12-02T11:33:01.825Z",
+          "status": "pending",
+          "gitCommit": "1fcd073b22f3fa24a2896aa413e4b8da3ceb6241",
+          "bitcoinBlock": null,
+          "bitcoinBlockTime": null
         }
       ]
     },
@@ -255,6 +267,18 @@
           "proofFile": "static/proofs/webmcp-agent-shortcuts-and-unintentional-dark-patterns/v3.ots",
           "otsUrl": "/proofs/webmcp-agent-shortcuts-and-unintentional-dark-patterns/v3.ots",
           "stampedAt": "2026-12-01T10:04:08.677Z",
+          "status": "pending",
+          "gitCommit": "095d8bbbf7d252b193b1ddf0ccd3644d25307525",
+          "bitcoinBlock": null,
+          "bitcoinBlockTime": null
+        },
+        {
+          "version": 4,
+          "path": "content/posts/webmcp-agent-shortcuts-and-unintentional-dark-patterns.md",
+          "fileHash": "a8dc6fe0e33cfa154d846b418709df5f8afb591d6517947504b26aa638dbe1e6",
+          "proofFile": "static/proofs/webmcp-agent-shortcuts-and-unintentional-dark-patterns/v4.ots",
+          "otsUrl": "/proofs/webmcp-agent-shortcuts-and-unintentional-dark-patterns/v4.ots",
+          "stampedAt": "2026-12-02T11:33:27.061Z",
           "status": "pending",
           "gitCommit": "095d8bbbf7d252b193b1ddf0ccd3644d25307525",
           "bitcoinBlock": null,
