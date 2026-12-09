@@ -10,8 +10,8 @@ tags:
   - design
   - software
 series:
-  id: this-blog
-  title: This blog
+  id: this-site
+  title: This site
   part: 2
 draft: false
 featured: true

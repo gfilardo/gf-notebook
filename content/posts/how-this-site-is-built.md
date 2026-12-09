@@ -1,8 +1,8 @@
 ---
 id: how-this-blog-is-built
-title: How this blog is built
+title: How this site is built
 author: "Giovanni Filardo"
-slug: how-this-blog-is-built
+slug: how-this-site-is-built
 date: "2026-10-23"
 description: Architecture, deterministic builds, and design principles behind a handcrafted personal static site.
 tags:
@@ -10,17 +10,17 @@ tags:
   - software
   - design
 series:
-  id: this-blog
-  title: This blog
+  id: this-site
+  title: This site
   part: 1
 draft: false
-featured: true
+featured: false
 ---
 Most personal websites eventually collapse under the weight of their own tooling. A framework updates, an ecosystem shifts, or a dynamic CMS accumulates database migrations and security patches for what is fundamentally a collection of static essays.
 
 When I sat down to build this site, I wanted the opposite: an enduring, handcrafted system built from first principles that could run cleanly a decade from now without external intervention.
 
-This article begins a short series called *This Blog*, dissecting the architecture, engineering decisions, and visual principles behind the site.
+This article begins a short series called *This Site*, dissecting the architecture, engineering decisions, and visual principles behind the site.
 
 ## The generator: small, fast, and deterministic
 
@@ -40,7 +40,7 @@ Crucially, builds are **strictly deterministic**. Identical source files and dep
 
 Software architects are trained to treat decoupling as an unassailable virtue. The standard instinct is to isolate the content from the presentation engine immediately—reaching for a headless CMS, managing an external API, or publishing the generator as an abstracted, versioned package.
 
-For this blog, I chose the exact opposite: **the generator, the templates, the theme, and the content all live within the same repository as a single, unified project**.
+For this site, I chose the exact opposite: **the generator, the templates, the theme, and the content all live within the same repository as a single, unified project**.
 
 This is very intentional. The templates and the visual theme are not external dependencies or interchangeable skins downloaded from a marketplace; they are integral parts of the site builder itself. In these early stages, I want the engine and its design system to evolve organically in direct response to the demands of the essays I write. When an article requires a new structural capability—whether that is a multi-part series navigation state machine, strict schema constraints on tags, or inline interactive simulations—the templates, styles, and build pipeline are extended alongside the prose in a single, atomic commit. There are no version mismatches, no artificial abstractions, and no coordination tax between authoring, styling, and building.
 
@@ -50,11 +50,11 @@ Of course, this is a pragmatic architectural stance, not a permanent dogma. As m
 
 ## Design principles: beyond generic cards and editorial sepia
 
-Visually, many technical blogs gravitate toward two clichés:
+Visually, many technical websites gravitate toward two clichés:
 - The **generic dashboard look**, where every post is trapped inside a rounded card with drop shadows and button chips ("box soup").
 - The **dusty academic look**, characterized by beige newsprint backgrounds and muted terracotta accents.
 
-This blog rejects both in favor of an architectural, high-contrast identity:
+This site rejects both in favor of an architectural, high-contrast identity:
 
 ### 1. The Typographic Ledger
 Instead of boxing articles into cards that fragment the reader's vertical eye scanning, articles are laid out as an open typographic ledger. Clean horizontal hairlines separate chronological entries, aligning dates, topic badges, and titles in a tabular rhythm. Boxes are reserved strictly for technical boundaries: code blocks, tables, and collapsible series navigation.
