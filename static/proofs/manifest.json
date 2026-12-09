@@ -15,6 +15,18 @@
           "gitCommit": "527965d8ccc5fadf67d8488b7ba5b3b3c3d11387",
           "bitcoinBlock": 975431,
           "bitcoinBlockTime": null
+        },
+        {
+          "version": 2,
+          "path": "content/posts/architecting-the-semantic-essay.md",
+          "fileHash": "577979876d897a6d13593e65dcaf49cd49a10a326e090d475b230446c6be73c2",
+          "proofFile": "static/proofs/architecting-the-semantic-essay/v2.ots",
+          "otsUrl": "/proofs/architecting-the-semantic-essay/v2.ots",
+          "stampedAt": "2026-12-09T19:42:06.805Z",
+          "status": "pending",
+          "gitCommit": "d47dd1111e672c31a5934ac00c45c6c57d43c4fc",
+          "bitcoinBlock": null,
+          "bitcoinBlockTime": null
         }
       ]
     },
@@ -31,6 +43,18 @@
           "status": "anchored",
           "gitCommit": "8d9edca5fadce423612beacdac5df27b711bb584",
           "bitcoinBlock": 975431,
+          "bitcoinBlockTime": null
+        },
+        {
+          "version": 2,
+          "path": "content/posts/computational-colophons.md",
+          "fileHash": "9a99ab9468f434d14aaecfe2bd129bc5de720d583794980da905d7c4bad77260",
+          "proofFile": "static/proofs/computational-colophons/v2.ots",
+          "otsUrl": "/proofs/computational-colophons/v2.ots",
+          "stampedAt": "2026-12-09T19:42:07.830Z",
+          "status": "pending",
+          "gitCommit": "d47dd1111e672c31a5934ac00c45c6c57d43c4fc",
+          "bitcoinBlock": null,
           "bitcoinBlockTime": null
         }
       ]
@@ -81,9 +105,9 @@
           "proofFile": "static/proofs/decentralized-timestamps-pt2/v4.ots",
           "otsUrl": "/proofs/decentralized-timestamps-pt2/v4.ots",
           "stampedAt": "2026-12-02T11:33:01.825Z",
-          "status": "pending",
+          "status": "anchored",
           "gitCommit": "1fcd073b22f3fa24a2896aa413e4b8da3ceb6241",
-          "bitcoinBlock": null,
+          "bitcoinBlock": 978473,
           "bitcoinBlockTime": null
         }
       ]
@@ -130,7 +154,7 @@
       ]
     },
     "how-this-blog-is-built": {
-      "currentPath": "content/posts/how-this-blog-is-built.md",
+      "currentPath": "content/posts/how-this-site-is-built.md",
       "versions": [
         {
           "version": 1,
@@ -142,6 +166,18 @@
           "status": "anchored",
           "gitCommit": "1b7ec210d4ba69ec47aaa88a72cf0175c124e151",
           "bitcoinBlock": 975431,
+          "bitcoinBlockTime": null
+        },
+        {
+          "version": 2,
+          "path": "content/posts/how-this-site-is-built.md",
+          "fileHash": "9549c88d63f75ce7bfa677265e71500b0b8e5507fde4e9dbdaa4589765577fc7",
+          "proofFile": "static/proofs/how-this-blog-is-built/v2.ots",
+          "otsUrl": "/proofs/how-this-blog-is-built/v2.ots",
+          "stampedAt": "2026-12-09T19:42:08.855Z",
+          "status": "pending",
+          "gitCommit": "d47dd1111e672c31a5934ac00c45c6c57d43c4fc",
+          "bitcoinBlock": null,
           "bitcoinBlockTime": null
         }
       ]
@@ -226,9 +262,9 @@
           "proofFile": "static/proofs/webmcp-agent-ready-transaction/v4.ots",
           "otsUrl": "/proofs/webmcp-agent-ready-transaction/v4.ots",
           "stampedAt": "2026-11-28T09:41:39.736Z",
-          "status": "pending",
+          "status": "anchored",
           "gitCommit": "4d3bcdf9e918cf332e31dadcd9c44af485e00ca3",
-          "bitcoinBlock": null,
+          "bitcoinBlock": 977923,
           "bitcoinBlockTime": null
         }
       ]
@@ -267,9 +303,9 @@
           "proofFile": "static/proofs/webmcp-agent-shortcuts-and-unintentional-dark-patterns/v3.ots",
           "otsUrl": "/proofs/webmcp-agent-shortcuts-and-unintentional-dark-patterns/v3.ots",
           "stampedAt": "2026-12-01T10:04:08.677Z",
-          "status": "pending",
+          "status": "anchored",
           "gitCommit": "095d8bbbf7d252b193b1ddf0ccd3644d25307525",
-          "bitcoinBlock": null,
+          "bitcoinBlock": 978316,
           "bitcoinBlockTime": null
         },
         {
@@ -279,9 +315,9 @@
           "proofFile": "static/proofs/webmcp-agent-shortcuts-and-unintentional-dark-patterns/v4.ots",
           "otsUrl": "/proofs/webmcp-agent-shortcuts-and-unintentional-dark-patterns/v4.ots",
           "stampedAt": "2026-12-02T11:33:27.061Z",
-          "status": "pending",
+          "status": "anchored",
           "gitCommit": "095d8bbbf7d252b193b1ddf0ccd3644d25307525",
-          "bitcoinBlock": null,
+          "bitcoinBlock": 978473,
           "bitcoinBlockTime": null
         }
       ]
@@ -402,8 +438,25 @@
           "proofFile": "static/proofs/webmcp-zero-trust-ui-and-cryptographic-consent/v4.ots",
           "otsUrl": "/proofs/webmcp-zero-trust-ui-and-cryptographic-consent/v4.ots",
           "stampedAt": "2026-11-28T09:41:40.717Z",
-          "status": "pending",
+          "status": "anchored",
           "gitCommit": "4d3bcdf9e918cf332e31dadcd9c44af485e00ca3",
+          "bitcoinBlock": 977923,
+          "bitcoinBlockTime": null
+        }
+      ]
+    },
+    "when-architectural-objections-become-negotiable": {
+      "currentPath": "content/posts/when-architectural-objections-become-negotiable.md",
+      "versions": [
+        {
+          "version": 1,
+          "path": "content/posts/when-architectural-objections-become-negotiable.md",
+          "fileHash": "0054ff37cbf5bdfaa58907d358db504ff0d42310cc9d3494951562f2946a489e",
+          "proofFile": "static/proofs/when-architectural-objections-become-negotiable/v1.ots",
+          "otsUrl": "/proofs/when-architectural-objections-become-negotiable/v1.ots",
+          "stampedAt": "2026-12-09T19:42:09.822Z",
+          "status": "pending",
+          "gitCommit": "d47dd1111e672c31a5934ac00c45c6c57d43c4fc",
           "bitcoinBlock": null,
           "bitcoinBlockTime": null
         }
