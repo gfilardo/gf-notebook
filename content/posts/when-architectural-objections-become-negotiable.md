@@ -21,7 +21,7 @@ A remote MCP server over HTTP receives JSON-RPC 2.0 requests as `POST` calls to 
 
 Anyone who has worked inside a large enterprise or a FinTech environment has seen that shape before. It is, in outline, the exact shape that stopped GraphQL in review after review.
 
-Yet the organizational response could hardly be more different. The same architectural objections that produced a flat *"no"* for GraphQL produce a *"how do we do it?"* for MCP. The reason is not that MCP is easier or safer to operate. It is that the cost of *not* adopting MCP is visible and immediate—*"without it, we're out of AI"*—while the cost of *not* adopting GraphQL stays buried in day-to-day coordination.
+Yet the organizational response could hardly be more different. The same architectural objections that produced a flat *"no"* for GraphQL produce a *"how do we do it?"* for MCP. The reason is not that MCP is easier or safer to operate. Two structural forces shift the balance: the cost of *not* adopting MCP is visible and immediate—*"without it, we're out of AI"*—while the cost of *not* adopting GraphQL stays buried in day-to-day coordination; and internal teams could push back on their own frontends in a way they cannot push back on external AI clients.
 
 To be clear about what this essay is and is not: it is neither an argument for GraphQL nor an argument against MCP. Every architectural style is a trade-off, and GraphQL should not replace REST everywhere. The observation is narrower: in the specific situations where GraphQL genuinely fitted—several frontends drawing on the same underlying data with different field needs—it repeatedly ran into resistance. This is an essay about how organizations make technical decisions, not about which protocol is better.
 
@@ -40,7 +40,7 @@ Option 4 is architecturally wrong: the backend ends up coupled to the frontend's
 
 What looks like a contained shortcut, however, turns into permanent coupling, accompanied by bespoke documentation and ongoing maintenance spent reinventing a narrow slice of field selection—the exact capability GraphQL provides as a standard through resolvers.
 
-Put a conservative number on that invisible bill. Involve four or five engineers and architects across provider and consumer teams for a few hours a week across a month of meetings, design reviews, comment threads, and follow-up documentation, and you easily spend **10 to 15 person-days** of senior engineering time. At typical European enterprise rates in 2026, that is roughly **€8,000 to €12,000** spent negotiating a single field difference—before counting the ongoing maintenance of the workaround. Multiply that by a handful of similar compromises over a year, and the figure stops looking small. Yet none of it shows up on a balance sheet. Nobody logs it as architectural debt. It dissolves into ordinary sprint velocity.
+Put a conservative number on that invisible bill. Five engineers and architects across provider and consumer teams spending four hours a week over a month of meetings, design reviews, comment threads, and follow-up documentation adds up to 80 hours—**ten person-days** of senior engineering time. At typical European enterprise rates in 2026, that is roughly **€7,000 to €8,000** spent negotiating a single field difference—before counting the ongoing maintenance of the workaround. Multiply that by a handful of similar compromises over a year, and the figure stops looking small. Yet none of it shows up on a balance sheet. Nobody logs it as architectural debt. It dissolves into ordinary sprint velocity.
 
 ## Two gateways, two reactions
 
@@ -54,7 +54,7 @@ Real objections, however, can still be selectively applied—and they often serv
 
 This is not an abstract pattern—it is one that comes up repeatedly in conversations with architects working across other companies. Not in every large enterprise, certainly, yet across FinTech and regulated industries it is familiar enough. Take a common topology with two separate API gateways: an external gateway for internet-facing clients, and an internal gateway for service-to-service traffic.
 
-External traffic passes through an edge gateway enforcing coarse-grained authorization: given a token's claims, it allows or blocks a specific API operation paired with a specific HTTP verb. When GraphQL is proposed in that setup, the reaction that comes up again and again is immediate and dismissive: *"it's a mess, everything is POST to the same endpoint."* Rarely does the discussion get as far as evaluating custom rules, persisted operations, or a complementary policy layer. The single endpoint alone is enough to close the conversation.
+External traffic passes through an edge gateway enforcing coarse-grained authorization: given a token's claims, it allows or blocks a specific API operation paired with a specific HTTP verb. When GraphQL is proposed in that setup, the reaction that comes up again and again is immediate and dismissive: *"it's a mess, everything is POST to the same endpoint."* Rarely does the discussion get as far as evaluating persisted operations exposed via paths or headers, or pairing the gateway with a complementary policy layer. The single endpoint alone is enough to close the conversation.
 
 Internal traffic passes through a separate internal gateway—the natural home for enterprise MCP servers. Every request is still a `POST` to a single endpoint, carrying the operation inside a JSON-RPC envelope. Yet across those same conversations, the single-endpoint concern rarely stops the initiative.
 
@@ -63,15 +63,15 @@ It is tempting to wave that contrast away by pointing out that one gateway sits 
 ```mermaid#wide Same transport shape, opposite organizational posture.
 flowchart LR
     G["GraphQL<br/>POST /graphql + operation in body"] --> EG["External gateway"]
-    EG --> NO["'Everything is POST to one endpoint'<br/>Conversation ends: No"]
+    EG --> NO["'Everything goes through one endpoint.'"]
 
     M["Remote MCP over HTTP<br/>POST /mcp + JSON-RPC in body"] --> IG["Internal gateway"]
-    IG --> HOW["Mcp-Method / Mcp-Name headers and tool policy<br/>Conversation begins: How?"]
+    IG --> HOW["'What does the gateway need to see?'"]
 ```
 
 Nor can the difference be explained away by claiming that gateways fundamentally changed in the years between GraphQL and MCP. Gateways are the same kind of intermediary today as they were then. In fact, the MCP specification itself confirms that the single-endpoint problem did not vanish: the [2026-07-28 revision of MCP's Streamable HTTP transport](https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture) requires clients to send `Mcp-Method` on every request and `Mcp-Name` on tool, resource, and prompt calls—and requires servers to reject requests whose headers disagree with the body—specifically so gateways and proxies can route, meter, and enforce policy without parsing JSON payloads.
 
-That is the gateway objection met head-on and engineered away, because enough people wanted it engineered away.
+A skeptical reviewer can fairly point out that those headers give a gateway something concrete to inspect, changing the proposal on the table. That concession is worth granting—because it sharpens the more revealing question: those headers were engineered *after* organizations decided to make MCP work, whereas when GraphQL came up, did reviews even get as far as evaluating persisted operations exposed through URL paths or headers? One review ended at the first objection; the other proceeded long enough for the objection to be engineered away.
 
 ## Why the same objections land differently
 

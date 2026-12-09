@@ -23,9 +23,9 @@
           "proofFile": "static/proofs/architecting-the-semantic-essay/v2.ots",
           "otsUrl": "/proofs/architecting-the-semantic-essay/v2.ots",
           "stampedAt": "2026-12-09T19:42:06.805Z",
-          "status": "pending",
+          "status": "anchored",
           "gitCommit": "d47dd1111e672c31a5934ac00c45c6c57d43c4fc",
-          "bitcoinBlock": null,
+          "bitcoinBlock": 979470,
           "bitcoinBlockTime": null
         }
       ]
@@ -52,9 +52,9 @@
           "proofFile": "static/proofs/computational-colophons/v2.ots",
           "otsUrl": "/proofs/computational-colophons/v2.ots",
           "stampedAt": "2026-12-09T19:42:07.830Z",
-          "status": "pending",
+          "status": "anchored",
           "gitCommit": "d47dd1111e672c31a5934ac00c45c6c57d43c4fc",
-          "bitcoinBlock": null,
+          "bitcoinBlock": 979470,
           "bitcoinBlockTime": null
         }
       ]
@@ -175,9 +175,9 @@
           "proofFile": "static/proofs/how-this-blog-is-built/v2.ots",
           "otsUrl": "/proofs/how-this-blog-is-built/v2.ots",
           "stampedAt": "2026-12-09T19:42:08.855Z",
-          "status": "pending",
+          "status": "anchored",
           "gitCommit": "d47dd1111e672c31a5934ac00c45c6c57d43c4fc",
-          "bitcoinBlock": null,
+          "bitcoinBlock": 979470,
           "bitcoinBlockTime": null
         }
       ]
@@ -455,6 +455,18 @@
           "proofFile": "static/proofs/when-architectural-objections-become-negotiable/v1.ots",
           "otsUrl": "/proofs/when-architectural-objections-become-negotiable/v1.ots",
           "stampedAt": "2026-12-09T19:42:09.822Z",
+          "status": "anchored",
+          "gitCommit": "d47dd1111e672c31a5934ac00c45c6c57d43c4fc",
+          "bitcoinBlock": 979470,
+          "bitcoinBlockTime": null
+        },
+        {
+          "version": 2,
+          "path": "content/posts/when-architectural-objections-become-negotiable.md",
+          "fileHash": "25da96befffb73c58ec1dfa90d1a3bc59cb98f83dcebd371c1a4804df773114b",
+          "proofFile": "static/proofs/when-architectural-objections-become-negotiable/v2.ots",
+          "otsUrl": "/proofs/when-architectural-objections-become-negotiable/v2.ots",
+          "stampedAt": "2026-12-09T22:36:31.144Z",
           "status": "pending",
           "gitCommit": "d47dd1111e672c31a5934ac00c45c6c57d43c4fc",
           "bitcoinBlock": null,
